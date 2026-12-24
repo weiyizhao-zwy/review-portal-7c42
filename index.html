@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' blob: data:; style-src 'self' 'unsafe-inline'; frame-src blob:; connect-src 'self' blob: data:; img-src 'self' blob: data:; font-src 'self' data:; worker-src blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>查看加密报告</title>
+<style>
+*{box-sizing:border-box} [hidden]{display:none!important}body{margin:0;background:#f4f7f6;color:#142e34;font:16px/1.55 system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif}main{min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:20px}section{width:min(460px,100%);background:white;border-radius:18px;padding:clamp(24px,6vw,42px);border:1px solid #dce6e3;box-shadow:0 16px 56px #1337390a}header{color:#106760;display:flex;align-items:center;gap:9px;font-size:13px;font-weight:650;letter-spacing:.07em}svg{display:block;color:#106760}h1{margin:22px 0 8px;font-size:30px;letter-spacing:-.025em}p{margin:0 0 24px;color:#526568}label{font-size:14px;font-weight:600}input,button{display:block;font:inherit;width:100%;padding:12px 14px;border-radius:9px;margin-top:8px}input{border:1px solid #b3c6c4;background:#fafcfb;font-family:monospace;color:#14383a}input:focus-visible,button:focus-visible{outline:3px solid #81beb6;outline-offset:3px}button{color:white;background:#0d544e;border:0;font-weight:600;cursor:pointer;margin-top:16px}button:hover{background:#0b423f}button:disabled{opacity:.63;cursor:progress}#state{color:#14635c;font-size:14px;margin:14px 0 0}#state.error{color:#a33e21}#state:empty{display:none}progress{accent-color:#17716b;height:8px;width:100%;margin-top:12px}footer{font-size:13px;color:#617574;margin-top:26px;border-top:1px solid #e4ebe9;padding-top:16px}iframe{border:0;background:white;display:block;width:100%;height:100vh;height:100dvh;position:fixed;inset:0}
+</style>
+</head>
+<body>
+<main id="gate"><section>
+<header><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3M12 15v2" stroke-linecap="round"/></svg> 加密报告</header>
+<h1 id="heading">打开报告</h1>
+<p id="intro">请使用分享者提供的完整链接，或在下方输入访问密钥。</p>
+<form id="unlock" autocomplete="off">
+<label for="secret">访问密钥</label>
+<input type="password" id="secret" autocomplete="off" required maxlength="64" spellcheck="false" autocorrect="off" autocapitalize="none" placeholder="粘贴访问密钥">
+<button id="open" type="submit">打开报告</button>
+</form>
+<progress hidden aria-label="下载进度"></progress><p id="state" role="status" aria-live="polite"></p>
+<noscript>请启用 JavaScript 后再打开报告。</noscript>
+<footer>报告在你的浏览器内解密。请勿将完整链接或密钥转发给未获授权的人。</footer>
+</section></main>
+<iframe id="viewer" title="评测报告" referrerpolicy="no-referrer" hidden></iframe>
+<script src="./viewer.js"></script>
+</body></html>
